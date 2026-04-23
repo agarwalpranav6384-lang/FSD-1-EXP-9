@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experiment 05 | Dockerize React App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Experiment 05</p>
+        <h1>Dockerize React with Multi-Stage Builds</h1>
+        <p>
+          This demo explains how a React application can be built in a Node stage and served by
+          Nginx in a lean production image with compression and caching enabled.
+        </p>
+      </div>
+      <div class="image-card">
+        <div class="stage-chip">Stage 1: Node build</div>
+        <div class="stage-chip">Stage 2: Nginx runtime</div>
+        <div class="stage-chip">Port 8080</div>
+        <div class="stage-chip">Gzip enabled</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Build Flow</h2>
+        <ol class="steps" id="steps"></ol>
+      </article>
+
+      <article class="panel">
+        <h2>Production Benefits</h2>
+        <div class="benefit-list" id="benefits"></div>
+      </article>
+
+      <article class="panel full-span">
+        <div class="panel-head">
+          <h2>Key Files</h2>
+          <div class="links">
+            <a href="Dockerfile">Dockerfile</a>
+            <a href="nginx.conf">nginx.conf</a>
+            <a href="react-app/package.json">react-app/package.json</a>
+            <a href="react-app/src/App.jsx">react-app/src/App.jsx</a>
+          </div>
+        </div>
+        <pre class="code-preview"><code>docker build -t react-multistage-demo .
+docker run -p 8080:8080 react-multistage-demo</code></pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
